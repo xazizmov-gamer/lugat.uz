@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lugat — Tilni o'yin bilan o'rgan</title>
+<meta name="description" content="Lugat bilan chet tillarini o'yin orqali o'rganing. Kuniga 5 daqiqa yetarli.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div><i class="blob b1"></i><i class="blob b2"></i>
+<header class="nav" id="nav">
+  <a href="#" class="logo">lugat<span>.</span></a>
+  <nav>
+    <a href="#imkoniyat">Imkoniyatlar</a><a href="#qanday">Qanday ishlaydi</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Rang mavzusini almashtirish">◐ <span>Ko'rinish</span></button>
+    <a href="login.html" class="go" data-go>Kirish</a>
+    <a href="register.html" class="btn btn-sm magnetic" data-go>Boshlash</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div>
+    <span class="pill">Bepul · Kuniga 5 daqiqa</span>
+    <h1><span class="roll-wrap"><span class="roll" id="roll">Salom</span></span>deyishni bugun o'rgan.</h1>
+    <p class="lead">Qisqa savollar, tezkor mashqlar va har kuni o'sib boradigan seriya. Lugat bilan til o'rganish zerikarli emas.</p>
+    <div class="actions"><a href="register.html" class="btn magnetic" data-go>Bepul boshlash</a><a href="#qanday" class="btn ghost">Qanday ishlaydi</a></div>
+  </div>
+  <div class="game" id="game" aria-live="polite">
+    <div class="game-top"><span class="streak">🔥 <b id="streak">0</b></span><div class="xp"><i id="xpBar"></i></div><span id="xpText">0 XP</span></div>
+    <p class="game-hint">Qaysi tarjima to'g'ri?</p>
+    <div class="word" id="word">Apple</div>
+    <div class="opts" id="opts"></div>
+    <p class="game-msg" id="msg">Sinab ko'ring — bu haqiqiy o'yin.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="t reveal">10 ta til, bitta olamda.</h2>
+  <div class="scene" id="scene" aria-hidden="true"><div class="tiltbox"><div class="ring" id="ring"></div></div></div>
+</section>
+
+<section id="imkoniyat"><div class="in-w">
+  <h2 class="t reveal">Dars emas, o'yin darajalari.</h2>
+  <div class="bento">
+    <div class="tile t1 reveal"><h3>Qisqa o'yinlar</h3><p>Har bir dars 5 daqiqa. Tramvayda, navbatda yoki tanaffusda ham ulgurasiz.</p></div>
+    <div class="tile t2 reveal"><h3>Seriya va XP</h3><p>Har kuni o'ynab seriyani saqlang va ball to'plang.</p></div>
+    <div class="tile t3 reveal"><h3>Xatolardan o'rgan</h3><p>Noto'g'ri javoblar qayta so'raladi, shunda yodda qoladi.</p></div>
+    <div class="tile t4 reveal"><h3>Yo'l xaritasi</h3><p>Bo'limlar va darslar zinapoya kabi ketma-ket ochiladi. Siz faqat keyingi qadamga e'tibor bering.</p></div>
+  </div>
+</div></section>
+
+<section><div class="in-w stats">
+  <div class="stat reveal"><b data-count="10">0</b><span>til yo'nalishi</span></div>
+  <div class="stat reveal"><b data-count="500">0</b><span>o'yin darajasi</span></div>
+  <div class="stat reveal"><b data-count="5">0</b><span>daqiqa kunlik maqsad</span></div>
+</div></section>
+
+<section id="qanday"><div class="in-w">
+  <h2 class="t reveal">Uch qadam.</h2>
+  <ol class="steps">
+    <li class="reveal"><span>1</span><h3>Tilni tanlang</h3><p>Qaysi tilni o'rganishni o'zingiz belgilaysiz.</p></li>
+    <li class="reveal"><span>2</span><h3>Har kuni o'ynang</h3><p>Kuniga bir necha daqiqa yetarli.</p></li>
+    <li class="reveal"><span>3</span><h3>O'sishni ko'ring</h3><p>Yangi so'zlar va to'lib borayotgan progress.</p></li>
+  </ol>
+</div></section>
+
+<section class="cta" id="kutish">
+  <h2 class="reveal">Yangiliklardan xabardor bo'ling.</h2>
+  <p class="lead">Yangi tillar qo'shilganda xabar beramiz. Spam yo'q.</p>
+  <form id="form" class="form" novalidate>
+    <input type="email" id="email" placeholder="email@manzil.uz" aria-label="Email" required>
+    <button class="btn magnetic" type="submit">Obuna bo'lish</button>
+  </form>
+  <p class="form-msg" id="formMsg"></p>
+</section>
+
+<footer class="foot"><a href="#" class="logo">lugat<span>.</span></a><small>© 2026 Lugat. Barcha huquqlar himoyalangan.</small></footer>
+<dialog id="authDlg"><div class="auth-card"><button class="xclose" id="authX" aria-label="Yopish">✕</button><iframe id="authFrame" title="Akkaunt"></iframe></div></dialog>
+<script src="script.js"></script><script src="fx4d.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

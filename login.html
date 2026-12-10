@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirish — Lugat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="auth.css"><script>if(self!==top)document.documentElement.classList.add('framed')</script></head><body>
+<main class="auth">
+<aside class="side">
+  <a href="index.html" class="logo">lugat.</a>
+  <span class="float" style="--x:12%;--y:22%;--d:0s">Salom</span>
+  <span class="float" style="--x:52%;--y:14%;--d:-1s">Hello</span>
+  <span class="float" style="--x:28%;--y:40%;--d:-2s">你好</span>
+  <span class="float" style="--x:60%;--y:48%;--d:-3s">Hola</span>
+  <span class="float" style="--x:10%;--y:60%;--d:-4s">こんにちは</span>
+  <span class="float" style="--x:48%;--y:68%;--d:-5s">Bonjour</span>
+  <h2>Dunyo tillarini Lugat bilan o‘rganing!</h2>
+  <small>Kuniga 5 daqiqa. Qolganini o&#39;yin hal qiladi.</small>
+</aside>
+<section class="panel">
+  <a class="back" href="index.html">Bosh sahifa</a>
+  <form id="loginForm" novalidate>
+    <h1>Kirish</h1>
+    <p class="sub">Seriyangiz sizni kutyapti.</p>
+    <label class="field"><span>Telefon raqam</span>
+      <div class="phone"><b>+998</b><input id="phone" type="tel" inputmode="numeric" placeholder="90 123 45 67" autocomplete="tel-national" required></div></label>
+    <label class="field"><span>Parol</span>
+      <div class="pass"><input id="password" type="password" autocomplete="current-password" required><button type="button" id="toggle">Ko'rsatish</button></div></label>
+    <p class="msg" id="msg" role="alert"></p>
+    <button class="submit" type="submit">Kirish</button>
+    <p class="switch" style="margin-top:22px">Hisobingiz yo'qmi? <a href="register.html">Ro'yxatdan o'tish</a></p>
+  </form>
+</section>
+</main>
+<button class="theme-toggle floating-theme" type="button" data-theme-toggle aria-label="Rang mavzusini almashtirish">◐ <span>Ko'rinish</span></button>
+<script src="theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="supabase.js"></script><script src="auth.js"></script></body></html>

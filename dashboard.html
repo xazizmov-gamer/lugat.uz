@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O'quv — Lugat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+
+<body>
+  <div class="app" id="app" hidden>
+
+    <aside class="side">
+      <a href="./index.html" class="logo">lugat<span>.</span></a>
+      <nav class="menu">
+        <button class="on" data-view="learn"><svg viewBox="0 0 24 24">
+            <path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" />
+          </svg><span>O'quv</span></button>
+        <button data-view="rank"><svg viewBox="0 0 24 24">
+            <path d="M8 21h8M12 17v4M6 4h12v5a6 6 0 01-12 0zM6 6H3v2a3 3 0 003 3M18 6h3v2a3 3 0 01-3 3" />
+          </svg><span>Reyting</span></button>
+        <button data-view="quests"><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="4" />
+          </svg><span>Vazifalar</span></button>
+        <button data-view="profile"><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0116 0" />
+          </svg><span>Profil</span></button>
+        <button id="adminLink" hidden onclick="location.href='admin.html'"><svg viewBox="0 0 24 24">
+            <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+          </svg><span>Admin panel</span></button>
+      </nav>
+      <button class="me" data-view="profile">
+        <i class="av" data-avatar></i>
+        <div><b data-f="name"></b><small data-f="langName"></small></div>
+      </button>
+    </aside>
+
+    <main class="main">
+      <section class="view" id="v-learn">
+        <header class="learn-head">
+          <div>
+            <p class="eyebrow">BUGUNGI O'QUV REJANGIZ</p>
+            <h1 data-greeting>Yaxshi keldingiz!</h1>
+            <p class="muted">Kichik qadamlar katta natijalarga olib keladi.</p>
+          </div>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Rang mavzusini almashtirish">◐ <span>Ko'rinish</span></button>
+        </header>
+        <div class="summary-grid">
+          <article class="summary-card xp-card"><span>Jami tajriba</span><strong><b data-f="xp">0</b> XP</strong><small>O'rganish davomida to'plangan</small></article>
+          <article class="summary-card streak-card"><span>Ketma-ket kunlar</span><strong>🔥 <b data-f="streak">0</b></strong><small>Bugungi faollikni unutmang</small></article>
+          <article class="summary-card lessons-card"><span>Tugatilgan darslar</span><strong><b data-f="lessons">0</b></strong><small id="lessonSummary">Kurs bo'yicha progress</small></article>
+        </div>
+        <div class="availability-note"><b>Shaffof statistika</b><span>Joriy bazada coin balansi, javoblar aniqligi va umumiy reyting uchun saqlanadigan ma'lumot yo'q. Bu ko'rsatkichlar taxmin bilan to'ldirilmaydi.</span></div>
+        <div id="path"></div>
+      </section>
+
+      <section class="view" id="v-rank" hidden>
+        <div class="feature-head"><p class="eyebrow">O'QUVCHILAR HAMJAMIYATI</p><h1>XP reytingi</h1><p class="muted">Sizning tajribangiz profilingizda saqlanadi.</p></div>
+        <div class="availability-panel"><span class="availability-icon">↗</span><div><h2>Umumiy reyting hozircha ko'rinmaydi</h2><p>Ma'lumotlar bazasi o'quvchilarga faqat o'z profilini ko'rishga ruxsat beradi. Reyting tuzish uchun mavjud Supabase RLS qoidalarini o'zgartirish kerak bo'ladi; xavfsizlik qoidalarini chetlab o'tmaymiz.</p></div></div>
+        <div class="personal-rank"><span>Siz to'plagan tajriba</span><b data-f="xp">0 XP</b></div>
+      </section>
+      <section class="view" id="v-quests" hidden>
+        <div class="feature-head"><p class="eyebrow">KICHIK QADAM, KATTA NATIJA</p><h1>O'quv maqsadlari</h1><p class="muted">Faoliyatingiz mavjud kurs va profil ma'lumotlari asosida ko'rsatiladi.</p></div>
+        <div id="questList" class="quest-list"></div>
+        <div class="availability-note"><b>Mukofotlar haqida</b><span>XP dars yakunlanganda mavjud Supabase funksiyasi orqali hisoblanadi. Coin tizimi hozirgi bazada mavjud emas.</span></div>
+      </section>
+
+      <section class="view" id="v-profile" hidden>
+        <div class="pcard">
+          <label class="bigav" title="Rasmni almashtirish">
+            <i class="av" data-avatar></i>
+            <span class="cam">O'zgartirish</span>
+            <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </label>
+          <div>
+            <h1 data-f="name"></h1>
+            <p class="muted" data-f="phone"></p>
+          </div>
+          <button class="out" id="logout">Chiqish</button>
+        </div>
+        <div class="tiles">
+          <div><b data-f="xp"></b><span>XP</span></div>
+          <div><b data-f="streak"></b><span>Kunlik seriya</span></div>
+          <div><b data-f="lessons"></b><span>Tugatilgan dars</span></div>
+          <div class="unavailable-tile"><b>—</b><span>Coin (bazada yo'q)</span></div>
+          <div class="unavailable-tile"><b>—</b><span>Javoblar aniqligi (saqlanmaydi)</span></div>
+        </div>
+        <dl class="info">
+          <div>
+            <dt>O'rganayotgan til</dt>
+            <dd data-f="langName"></dd>
+          </div>
+          <div>
+            <dt>Tug'ilgan sana</dt>
+            <dd data-f="birth"></dd>
+          </div>
+          <div>
+            <dt>Telefon raqam</dt>
+            <dd data-f="phone"></dd>
+          </div>
+          <div>
+            <dt>Ro'yxatdan o'tgan</dt>
+            <dd data-f="joined"></dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <aside class="right">
+      <div class="chips">
+        <span title="O'rganilayotgan til"><b data-f="langCode"></b></span>
+        <span title="Seriya"><svg viewBox="0 0 24 24">
+            <path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z" />
+          </svg><b data-f="streak"></b></span>
+        <span title="XP"><svg viewBox="0 0 24 24">
+            <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+          </svg><b data-f="xp"></b></span>
+      </div>
+      <div class="card">
+        <h3>Umumiy progress</h3>
+        <div class="bar"><i id="goalBar"></i></div>
+        <p class="muted" id="goalText"></p>
+      </div>
+      <div class="card" id="annCard" hidden>
+        <h3>E'lonlar</h3>
+        <div id="ann"></div>
+      </div>
+      <div class="card">
+        <h3>Oxirgi faollik</h3>
+        <p class="activity-date" id="activityDate">Ma'lumot olinmoqda...</p>
+        <p class="muted">Faollik sanasi profil yozuvidan olinadi.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="player" id="player" hidden>
+    <div class="ptop"><button id="pclose" aria-label="Yopish">✕</button>
+      <div class="pb"><i id="pbar"></i></div><span class="pcount" id="pcount"></span>
+    </div>
+    <div class="pmain" id="pbody"></div>
+    <div class="pfoot" id="pfoot"></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="./supabase.js"></script>
+  <script src="./fx.js"></script>
+  <script src="./theme.js"></script>
+  <script src="./dashboard.js"></script>
+</body>
+
+</html>

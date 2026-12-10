@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin — Lugat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+
+<body>
+
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <a class="logo">lugat<span>.</span> <em>admin</em></a>
+      <nav>
+        <button data-v="stats" class="on"><svg viewBox="0 0 24 24">
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+          </svg><span>Statistika</span></button>
+        <button data-v="users"><svg viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="4" />
+            <path d="M2 21a7 7 0 0114 0M17 4a4 4 0 010 8M22 21a7 7 0 00-4-6" />
+          </svg><span>Foydalanuvchilar</span></button>
+        <button data-v="content"><svg viewBox="0 0 24 24">
+            <path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4zM8 9h8M8 13h8" />
+          </svg><span>Kontent</span></button>
+        <button data-v="questions"><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17h.01" />
+          </svg><span>Savollar</span></button>
+        <button data-v="announce"><svg viewBox="0 0 24 24">
+            <path d="M3 11v2a1 1 0 001 1h3l6 4V6L7 10H4a1 1 0 00-1 1zM17 8a5 5 0 010 8" />
+          </svg><span>E'lonlar</span></button>
+        <button onclick="location.href='dashboard.html'"><svg viewBox="0 0 24 24">
+            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg><span>O'quvchi ko'rinishi</span></button>
+      </nav>
+      <div class="who"><b id="me"></b><button id="out">Chiqish</button></div>
+    </aside>
+    <main class="main" id="view"></main>
+  </div>
+  <button class="theme-toggle floating-theme" type="button" data-theme-toggle aria-label="Rang mavzusini almashtirish">◐</button>
+
+  <dialog id="dlg">
+    <form id="dform"></form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="supabase.js"></script>
+  <script src="theme.js"></script>
+  <script src="admin.js"></script>
+</body>
+
+</html>
